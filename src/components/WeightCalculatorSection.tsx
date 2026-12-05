@@ -14,6 +14,8 @@ export const WeightCalculatorSection: React.FC<WeightCalculatorSectionProps> = (
   const [dimW, setDimW] = useState<string>('');
   const [dimH, setDimH] = useState<string>('');
   const lengthInputRef = useRef<HTMLInputElement | null>(null);
+  const widthInputRef = useRef<HTMLInputElement | null>(null);
+  const heightInputRef = useRef<HTMLInputElement | null>(null);
 
   const hasDimensions = Boolean(dimL || dimW || dimH);
 
@@ -22,6 +24,32 @@ export const WeightCalculatorSection: React.FC<WeightCalculatorSectionProps> = (
     setDimW('');
     setDimH('');
     lengthInputRef.current?.focus();
+  };
+
+  const handleLengthChange = (val: string) => {
+    // Keep only numbers and max 3 chars
+    const cleaned = val.replace(/\D/g, '').slice(0, 3);
+    setDimL(cleaned);
+    // When typing length reaches 2 or 3 digits (e.g. '4', '45'), automatically jump to Width
+    if (cleaned.length >= 2) {
+      widthInputRef.current?.focus();
+      widthInputRef.current?.select();
+    }
+  };
+
+  const handleWidthChange = (val: string) => {
+    const cleaned = val.replace(/\D/g, '').slice(0, 3);
+    setDimW(cleaned);
+    // When typing width reaches 2 or 3 digits, automatically jump to Height
+    if (cleaned.length >= 2) {
+      heightInputRef.current?.focus();
+      heightInputRef.current?.select();
+    }
+  };
+
+  const handleHeightChange = (val: string) => {
+    const cleaned = val.replace(/\D/g, '').slice(0, 3);
+    setDimH(cleaned);
   };
 
   const volumetricWeight = useMemo(() => {
@@ -88,8 +116,9 @@ export const WeightCalculatorSection: React.FC<WeightCalculatorSectionProps> = (
                     id="vol-l"
                     type="number"
                     min="1"
+                    max="999"
                     value={dimL}
-                    onChange={(e) => setDimL(e.target.value)}
+                    onChange={(e) => handleLengthChange(e.target.value)}
                     placeholder="40"
                     className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm tabular-nums text-[#0F172A] font-medium placeholder:text-[#94A3B8] placeholder:font-normal focus:border-[#0051A3] focus:outline-none"
                   />
@@ -99,11 +128,13 @@ export const WeightCalculatorSection: React.FC<WeightCalculatorSectionProps> = (
                     {t.widthLabel}
                   </label>
                   <input
+                    ref={widthInputRef}
                     id="vol-w"
                     type="number"
                     min="1"
+                    max="999"
                     value={dimW}
-                    onChange={(e) => setDimW(e.target.value)}
+                    onChange={(e) => handleWidthChange(e.target.value)}
                     placeholder="30"
                     className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm tabular-nums text-[#0F172A] font-medium placeholder:text-[#94A3B8] placeholder:font-normal focus:border-[#0051A3] focus:outline-none"
                   />
@@ -113,11 +144,13 @@ export const WeightCalculatorSection: React.FC<WeightCalculatorSectionProps> = (
                     {t.heightLabel}
                   </label>
                   <input
+                    ref={heightInputRef}
                     id="vol-h"
                     type="number"
                     min="1"
+                    max="999"
                     value={dimH}
-                    onChange={(e) => setDimH(e.target.value)}
+                    onChange={(e) => handleHeightChange(e.target.value)}
                     placeholder="25"
                     className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm tabular-nums text-[#0F172A] font-medium placeholder:text-[#94A3B8] placeholder:font-normal focus:border-[#0051A3] focus:outline-none"
                   />
