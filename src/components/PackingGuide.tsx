@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { Check, FileText, Calculator, AlertCircle } from 'lucide-react';
+import { Check, FileText, AlertCircle } from 'lucide-react';
 import { DESTINATION_RULES } from '../data/countryRules';
 import { TRANSLATIONS } from '../data/translations';
 import { CountryFlag } from './CountryFlag';
@@ -14,9 +14,6 @@ interface PackingGuideProps {
 export const PackingGuide: React.FC<PackingGuideProps> = ({ language }) => {
   const t = TRANSLATIONS[language].packing;
   const [regionFilter, setRegionFilter] = useState<RegionFilter>('all');
-  const [dimL, setDimL] = useState<string>('');
-  const [dimW, setDimW] = useState<string>('');
-  const [dimH, setDimH] = useState<string>('');
 
   const internationalRules = useMemo(
     () => DESTINATION_RULES.filter((r) => r.kind === 'international'),
@@ -27,13 +24,6 @@ export const PackingGuide: React.FC<PackingGuideProps> = ({ language }) => {
     if (regionFilter === 'all') return internationalRules;
     return internationalRules.filter((r) => r.regionGroup === regionFilter);
   }, [regionFilter, internationalRules]);
-
-  const volumetricWeight = useMemo(() => {
-    const l = parseFloat(dimL) || 0;
-    const w = parseFloat(dimW) || 0;
-    const h = parseFloat(dimH) || 0;
-    return ((l * w * h) / 5000).toFixed(2);
-  }, [dimL, dimW, dimH]);
 
   const filterButtons: Array<{ key: RegionFilter; label: string }> = [
     { key: 'all', label: t.filterAll },
@@ -78,72 +68,6 @@ export const PackingGuide: React.FC<PackingGuideProps> = ({ language }) => {
                 {btn.label}
               </button>
             ))}
-          </div>
-        </div>
-
-        {/* Volumetric Weight Bar */}
-        <div
-          id="weight-calculator"
-          className="scroll-mt-24 rounded-2xl border border-slate-200 bg-[#F8FAFC] p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-5"
-        >
-          <div className="space-y-1 max-w-md">
-            <div className="flex items-center gap-2 text-[#0051A3]">
-              <Calculator className="w-4 h-4" aria-hidden="true" />
-              <span className="text-xs font-bold uppercase tracking-wider">{t.volumetricFormula}</span>
-            </div>
-            <h3 className="text-base font-bold text-[#0A1B33]">{t.volumetricTitle}</h3>
-            <p className="text-xs text-slate-600">{t.volumetricSubtitle}</p>
-          </div>
-
-          <div className="flex flex-wrap items-end gap-3">
-            <div>
-              <label htmlFor="vol-l" className="block text-[11px] font-semibold text-slate-700 mb-1">
-                {t.lengthLabel}
-              </label>
-              <input
-                id="vol-l"
-                type="number"
-                min="1"
-                value={dimL}
-                onChange={(e) => setDimL(e.target.value)}
-                placeholder="40"
-                className="w-20 rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-sm tabular-nums text-[#0F172A] font-medium placeholder:text-[#94A3B8] placeholder:font-normal focus:border-[#0051A3] focus:outline-none"
-              />
-            </div>
-            <div>
-              <label htmlFor="vol-w" className="block text-[11px] font-semibold text-slate-700 mb-1">
-                {t.widthLabel}
-              </label>
-              <input
-                id="vol-w"
-                type="number"
-                min="1"
-                value={dimW}
-                onChange={(e) => setDimW(e.target.value)}
-                placeholder="30"
-                className="w-20 rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-sm tabular-nums text-[#0F172A] font-medium placeholder:text-[#94A3B8] placeholder:font-normal focus:border-[#0051A3] focus:outline-none"
-              />
-            </div>
-            <div>
-              <label htmlFor="vol-h" className="block text-[11px] font-semibold text-slate-700 mb-1">
-                {t.heightLabel}
-              </label>
-              <input
-                id="vol-h"
-                type="number"
-                min="1"
-                value={dimH}
-                onChange={(e) => setDimH(e.target.value)}
-                placeholder="25"
-                className="w-20 rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-sm tabular-nums text-[#0F172A] font-medium placeholder:text-[#94A3B8] placeholder:font-normal focus:border-[#0051A3] focus:outline-none"
-              />
-            </div>
-            <div className="rounded-lg bg-white border border-slate-200 px-4 py-2 flex items-center gap-3">
-              <span className="text-xs font-medium text-slate-600">{t.volumetricResult}:</span>
-              <span className="text-lg font-bold text-[#0051A3] tabular-nums">
-                {volumetricWeight} kg
-              </span>
-            </div>
           </div>
         </div>
 

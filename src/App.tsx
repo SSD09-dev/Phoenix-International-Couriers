@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Navbar } from './components/Navbar';
 import { HeroEstimator } from './components/HeroEstimator';
 import { AboutWhyChooseUs } from './components/AboutWhyChooseUs';
+import { WeightCalculatorSection } from './components/WeightCalculatorSection';
 import { PackingGuide } from './components/PackingGuide';
 import { ProhibitedSection } from './components/ProhibitedSection';
 import { GalleryModal } from './components/GalleryModal';
@@ -62,6 +63,8 @@ export default function App() {
         />
 
         <AboutWhyChooseUs language={language} />
+
+        <WeightCalculatorSection language={language} />
 
         <PackingGuide language={language} />
 
