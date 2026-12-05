@@ -1,0 +1,6 @@
+{
+  "name": "Phoenix International Couriers",
+  "description": "Fast, reliable international air & sea courier and domestic cargo franchise in Narasaraopet, Andhra Pradesh. Check postal codes, packing rules, prohibited items, and get instant WhatsApp quotes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

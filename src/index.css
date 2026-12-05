@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Inter", "Noto Sans Telugu", "Noto Sans Devanagari", system-ui, sans-serif;
+  --font-sans: "Inter", "Noto Sans Telugu", "Noto Sans Devanagari", system-ui, sans-serif;
+
+  --color-phoenix-blue: #0051A3;
+  --color-phoenix-blue-dark: #003D7A;
+  --color-phoenix-blue-soft: #EDF4FB;
+  --color-phoenix-sky: #0082C8;
+  --color-phoenix-gold: #F5B400;
+  --color-whatsapp: #25D366;
+  --color-whatsapp-dark: #15803D;
+  --color-phoenix-ink: #0A1B33;
+  --color-phoenix-canvas: #F8FAFC;
+}
+
+:root {
+  --app-font-size: 16px;
+}
+
+html {
+  font-size: var(--app-font-size);
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: #FFFFFF;
+  color: #0A1B33;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, .font-display {
+  font-family: var(--font-display);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes review-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-review-marquee {
+  display: flex;
+  width: max-content;
+  animation: review-marquee 42s linear infinite;
+}
+
+.marquee-wrapper:hover .animate-review-marquee,
+.marquee-wrapper:focus-within .animate-review-marquee {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-review-marquee {
+    animation: none;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
