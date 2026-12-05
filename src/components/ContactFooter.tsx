@@ -26,8 +26,8 @@ export const ContactFooter: React.FC<ContactFooterProps> = ({
     'Hello Phoenix International Couriers, I need parcel pickup / quote details.'
   )}`;
 
-  const googleMapsUrl = `https://www.google.com/maps/search/?api=1&query=${BRANCH_CONTACT.mapQuery}`;
-  const googleMapsEmbedUrl = `https://maps.google.com/maps?q=${BRANCH_CONTACT.mapQuery}&t=&z=16&ie=UTF8&iwloc=&output=embed`;
+  const googleMapsUrl = 'https://www.google.com/maps/search/?api=1&query=16.233474,80.045395';
+  const googleMapsEmbedUrl = 'https://maps.google.com/maps?q=16.233474,80.045395&z=17&output=embed';
 
   return (
     <>

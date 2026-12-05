@@ -15,8 +15,7 @@ export const BRANCH_CONTACT = {
     'Shop No. 99, 1st Floor, Kasu Brahmananda Reddy Complex, Station Road, Narasaraopet-522601, Andhra Pradesh',
   hoursWeekday: 'Mon – Sat: 9:30 AM – 8:30 PM',
   hoursSunday: 'Sun: 10:30 AM – 2:00 PM (Pre-booked)',
-  mapQuery:
-    'Phoenix+International+Couriers,+Shop+No.+99,+1st+Floor,+Kasu+Brahmananda+Reddy+Complex,+Station+Road,+Narasaraopet,+Andhra+Pradesh+522601',
+  mapQuery: '16.233474,80.045395',
 };
 
 export const POSTAL_DIRECTORY_2026: PostalDirectoryEntry[] = [
