@@ -69,6 +69,10 @@ export interface TranslationDictionary {
     volumetricResult: string;
     volumetricFormula: string;
     addressFormatLabel: string;
+    dimensionsLabel: string;
+    resetLabel: string;
+    scrollPrev: string;
+    scrollNext: string;
   };
   prohibited: {
     sectionTitle: string;
@@ -202,6 +206,10 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       volumetricResult: 'Volumetric Weight',
       volumetricFormula: 'IATA Divisor ÷ 5000',
       addressFormatLabel: 'Address Format',
+      dimensionsLabel: 'Box Dimensions (cm)',
+      resetLabel: 'Reset',
+      scrollPrev: 'Scroll left',
+      scrollNext: 'Scroll right',
     },
     prohibited: {
       sectionTitle: 'Items Not Allowed in International Couriers',
@@ -364,6 +372,10 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       volumetricResult: 'వాల్యూమెట్రిక్ బరువు',
       volumetricFormula: 'IATA సూత్రం ÷ 5000',
       addressFormatLabel: 'చిరునామా ఫార్మాట్',
+      dimensionsLabel: 'బాక్స్ కొలతలు (cm)',
+      resetLabel: 'రీసెట్',
+      scrollPrev: 'ఎడమవైపు స్క్రోల్ చేయండి',
+      scrollNext: 'కుడివైపు స్క్రోల్ చేయండి',
     },
     prohibited: {
       sectionTitle: 'కొరియర్‌లో పంపకూడని నిషేధిత వస్తువులు',
@@ -526,6 +538,10 @@ export const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       volumetricResult: 'वॉल्यूमेट्रिक वजन',
       volumetricFormula: 'IATA सूत्र ÷ 5000',
       addressFormatLabel: 'पता प्रारूप',
+      dimensionsLabel: 'बॉक्स का माप (cm)',
+      resetLabel: 'रीसेट',
+      scrollPrev: 'बाएँ स्क्रॉल करें',
+      scrollNext: 'दाएँ स्क्रॉल करें',
     },
     prohibited: {
       sectionTitle: 'अंतर्राष्ट्रीय कूरियर में प्रतिबंधित वस्तुएँ',

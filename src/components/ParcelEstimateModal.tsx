@@ -19,6 +19,8 @@ interface ParcelEstimateModalProps {
   onCustomerNameChange: (val: string) => void;
   customerPhone: string;
   onCustomerPhoneChange: (val: string) => void;
+  onResetForm?: () => void;
+  resetVersion?: number;
 }
 
 export const ParcelEstimateModal: React.FC<ParcelEstimateModalProps> = ({
@@ -37,6 +39,8 @@ export const ParcelEstimateModal: React.FC<ParcelEstimateModalProps> = ({
   onCustomerNameChange,
   customerPhone,
   onCustomerPhoneChange,
+  onResetForm,
+  resetVersion,
 }) => {
   const t = TRANSLATIONS[language].checker;
 
@@ -88,6 +92,8 @@ export const ParcelEstimateModal: React.FC<ParcelEstimateModalProps> = ({
           onCustomerNameChange={onCustomerNameChange}
           customerPhone={customerPhone}
           onCustomerPhoneChange={onCustomerPhoneChange}
+          onResetForm={onResetForm}
+          resetVersion={resetVersion}
           onClose={onClose}
           className="bg-white border-slate-200/90"
         />

@@ -20,6 +20,8 @@ interface HeroEstimatorProps {
   onCustomerNameChange: (val: string) => void;
   customerPhone: string;
   onCustomerPhoneChange: (val: string) => void;
+  onResetForm?: () => void;
+  resetVersion?: number;
 }
 
 export const HeroEstimator: React.FC<HeroEstimatorProps> = ({
@@ -36,6 +38,8 @@ export const HeroEstimator: React.FC<HeroEstimatorProps> = ({
   onCustomerNameChange,
   customerPhone,
   onCustomerPhoneChange,
+  onResetForm,
+  resetVersion,
 }) => {
   const t = TRANSLATIONS[language];
   const [heroImgError, setHeroImgError] = useState(false);
@@ -108,6 +112,8 @@ export const HeroEstimator: React.FC<HeroEstimatorProps> = ({
               onCustomerNameChange={onCustomerNameChange}
               customerPhone={customerPhone}
               onCustomerPhoneChange={onCustomerPhoneChange}
+              onResetForm={onResetForm}
+              resetVersion={resetVersion}
             />
           </div>
         </div>

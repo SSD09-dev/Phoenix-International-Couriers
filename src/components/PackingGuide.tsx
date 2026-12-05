@@ -1,5 +1,5 @@
-import React, { useMemo, useState } from 'react';
-import { Check, FileText, AlertCircle } from 'lucide-react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Check, FileText, AlertCircle, ChevronLeft, ChevronRight } from 'lucide-react';
 import { DESTINATION_RULES } from '../data/countryRules';
 import { TRANSLATIONS } from '../data/translations';
 import { CountryFlag } from './CountryFlag';
@@ -14,6 +14,9 @@ interface PackingGuideProps {
 export const PackingGuide: React.FC<PackingGuideProps> = ({ language }) => {
   const t = TRANSLATIONS[language].packing;
   const [regionFilter, setRegionFilter] = useState<RegionFilter>('all');
+  const carouselRef = useRef<HTMLDivElement | null>(null);
+  const [canScrollLeft, setCanScrollLeft] = useState(false);
+  const [canScrollRight, setCanScrollRight] = useState(false);
 
   const internationalRules = useMemo(
     () => DESTINATION_RULES.filter((r) => r.kind === 'international'),
@@ -25,6 +28,37 @@ export const PackingGuide: React.FC<PackingGuideProps> = ({ language }) => {
     return internationalRules.filter((r) => r.regionGroup === regionFilter);
   }, [regionFilter, internationalRules]);
 
+  const updateScrollState = useCallback(() => {
+    const el = carouselRef.current;
+    if (!el) return;
+    const maxScroll = el.scrollWidth - el.clientWidth;
+    setCanScrollLeft(el.scrollLeft > 4);
+    setCanScrollRight(maxScroll - el.scrollLeft > 4);
+  }, []);
+
+  useEffect(() => {
+    const el = carouselRef.current;
+    if (!el) return;
+    el.scrollTo({ left: 0, behavior: 'auto' });
+    const raf = requestAnimationFrame(updateScrollState);
+    return () => cancelAnimationFrame(raf);
+  }, [regionFilter, filteredRules.length, updateScrollState]);
+
+  useEffect(() => {
+    window.addEventListener('resize', updateScrollState);
+    return () => window.removeEventListener('resize', updateScrollState);
+  }, [updateScrollState]);
+
+  const scrollCarouselBy = (direction: 'prev' | 'next') => {
+    const el = carouselRef.current;
+    if (!el) return;
+    const step = Math.min(440, Math.max(280, Math.round(el.clientWidth * 0.78)));
+    el.scrollBy({
+      left: direction === 'next' ? step : -step,
+      behavior: 'smooth',
+    });
+  };
+
   const filterButtons: Array<{ key: RegionFilter; label: string }> = [
     { key: 'all', label: t.filterAll },
     { key: 'usa_canada', label: t.filterUsaCanada },
@@ -35,7 +69,7 @@ export const PackingGuide: React.FC<PackingGuideProps> = ({ language }) => {
 
   return (
     <section id="packing-guide" className="py-12 lg:py-16 bg-white border-b border-slate-200">
-      <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 space-y-7">
+      <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
           <div className="max-w-xl space-y-1">
             <h2
@@ -47,36 +81,67 @@ export const PackingGuide: React.FC<PackingGuideProps> = ({ language }) => {
             <p className="text-sm text-slate-600">{t.sectionSubtitle}</p>
           </div>
 
-          <div
-            role="tablist"
-            aria-label="Destination Packing Rule Filters"
-            className="flex flex-wrap items-center gap-1 p-1 bg-slate-100 rounded-xl border border-slate-200 self-start lg:self-auto"
-          >
-            {filterButtons.map((btn) => (
-              <button
-                key={btn.key}
-                type="button"
-                role="tab"
-                aria-selected={regionFilter === btn.key}
-                onClick={() => setRegionFilter(btn.key)}
-                className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 ${
-                  regionFilter === btn.key
-                    ? 'bg-[#0051A3] text-white'
-                    : 'text-slate-700 hover:text-slate-950'
-                }`}
-              >
-                {btn.label}
-              </button>
-            ))}
+          <div className="flex flex-wrap items-center justify-between lg:justify-end gap-3">
+            <div
+              role="tablist"
+              aria-label="Destination Packing Rule Filters"
+              className="flex flex-wrap items-center gap-1 p-1 bg-slate-100 rounded-xl border border-slate-200"
+            >
+              {filterButtons.map((btn) => (
+                <button
+                  key={btn.key}
+                  type="button"
+                  role="tab"
+                  aria-selected={regionFilter === btn.key}
+                  onClick={() => setRegionFilter(btn.key)}
+                  className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                    regionFilter === btn.key
+                      ? 'bg-[#0051A3] text-white'
+                      : 'text-slate-700 hover:text-slate-950'
+                  }`}
+                >
+                  {btn.label}
+                </button>
+              ))}
+            </div>
+
+            {(canScrollLeft || canScrollRight) && (
+              <div className="flex items-center gap-1.5 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => scrollCarouselBy('prev')}
+                  disabled={!canScrollLeft}
+                  aria-label={t.scrollPrev}
+                  className="inline-flex items-center justify-center w-8 h-8 rounded-full border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 hover:border-slate-300 disabled:opacity-35 disabled:cursor-not-allowed transition-colors cursor-pointer"
+                >
+                  <ChevronLeft className="w-4 h-4" aria-hidden="true" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => scrollCarouselBy('next')}
+                  disabled={!canScrollRight}
+                  aria-label={t.scrollNext}
+                  className="inline-flex items-center justify-center w-8 h-8 rounded-full border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 hover:border-slate-300 disabled:opacity-35 disabled:cursor-not-allowed transition-colors cursor-pointer"
+                >
+                  <ChevronRight className="w-4 h-4" aria-hidden="true" />
+                </button>
+              </div>
+            )}
           </div>
         </div>
 
-        {/* Minimal International Rule Cards with Country Flag Icons & Aligned Bottom Toast */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 items-stretch">
+        {/* Single-Line User-Scrollable Carousel of Country Packing Guide Cards */}
+        <div
+          ref={carouselRef}
+          onScroll={updateScrollState}
+          tabIndex={0}
+          aria-label={t.sectionTitle}
+          className="flex flex-nowrap items-stretch gap-4 sm:gap-5 overflow-x-auto snap-x snap-mandatory pb-3 scroll-smooth [scrollbar-width:thin] [scrollbar-color:#CBD5E1_transparent] focus:outline-none"
+        >
           {filteredRules.map((rule: DestinationRule) => (
             <article
               key={rule.id}
-              className="rounded-2xl border border-slate-200/90 bg-white p-5 sm:p-6 flex flex-col justify-between gap-4 hover:border-[#0051A3]/40 hover:shadow-[0_10px_30px_-15px_rgba(0,81,163,0.18)] transition-all h-full"
+              className="w-[86vw] max-w-[360px] sm:w-[390px] sm:max-w-none md:w-[410px] lg:w-[420px] shrink-0 snap-start rounded-2xl border border-slate-200/90 bg-white p-5 sm:p-6 flex flex-col justify-between gap-4 hover:border-[#0051A3]/40 hover:shadow-[0_10px_30px_-15px_rgba(0,81,163,0.18)] transition-all"
             >
               <div className="space-y-4">
                 <div className="pb-3 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2">

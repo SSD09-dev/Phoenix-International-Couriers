@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Info, AlertCircle, X } from 'lucide-react';
 import { BRANCH_CONTACT } from '../data/pincodes';
 import { TRANSLATIONS } from '../data/translations';
@@ -26,6 +26,8 @@ export interface ParcelEstimateCardProps {
   onCustomerNameChange: (val: string) => void;
   customerPhone: string;
   onCustomerPhoneChange: (val: string) => void;
+  onResetForm?: () => void;
+  resetVersion?: number;
   onClose?: () => void;
   className?: string;
 }
@@ -45,11 +47,48 @@ export const ParcelEstimateCard: React.FC<ParcelEstimateCardProps> = ({
   onCustomerNameChange,
   customerPhone,
   onCustomerPhoneChange,
+  onResetForm,
+  resetVersion = 0,
   onClose,
   className = '',
 }) => {
   const t = TRANSLATIONS[language];
   const [showValidation, setShowValidation] = useState(false);
+  const pendingResetRef = useRef(false);
+  const resetTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    setShowValidation(false);
+  }, [resetVersion]);
+
+  useEffect(() => {
+    const flushPendingReset = () => {
+      if (!pendingResetRef.current) return;
+      pendingResetRef.current = false;
+      if (resetTimerRef.current !== null) {
+        window.clearTimeout(resetTimerRef.current);
+        resetTimerRef.current = null;
+      }
+      onResetForm?.();
+    };
+
+    const handleVisibilityChange = () => {
+      if (document.visibilityState === 'visible') {
+        flushPendingReset();
+      }
+    };
+
+    window.addEventListener('focus', flushPendingReset);
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+
+    return () => {
+      window.removeEventListener('focus', flushPendingReset);
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
+      if (resetTimerRef.current !== null) {
+        window.clearTimeout(resetTimerRef.current);
+      }
+    };
+  }, [onResetForm]);
 
   const selectedCountry = useMemo(
     () => findWorldCountry(selectedCountryId),
@@ -114,6 +153,18 @@ export const ParcelEstimateCard: React.FC<ParcelEstimateCardProps> = ({
     }
 
     setShowValidation(false);
+    if (onResetForm) {
+      pendingResetRef.current = true;
+      if (resetTimerRef.current !== null) {
+        window.clearTimeout(resetTimerRef.current);
+      }
+      resetTimerRef.current = window.setTimeout(() => {
+        if (!pendingResetRef.current) return;
+        pendingResetRef.current = false;
+        resetTimerRef.current = null;
+        onResetForm();
+      }, 250);
+    }
   };
 
   return (

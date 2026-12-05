@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Navbar } from './components/Navbar';
 import { HeroEstimator } from './components/HeroEstimator';
 import { AboutWhyChooseUs } from './components/AboutWhyChooseUs';
@@ -25,6 +25,17 @@ export default function App() {
   const [weightKg, setWeightKg] = useState<string>('');
   const [customerName, setCustomerName] = useState<string>('');
   const [customerPhone, setCustomerPhone] = useState<string>('');
+  const [estimateResetVersion, setEstimateResetVersion] = useState<number>(0);
+
+  const resetEstimateForm = useCallback(() => {
+    setSelectedCountryId('');
+    setPostalCode('');
+    setParcelType('');
+    setWeightKg('');
+    setCustomerName('');
+    setCustomerPhone('');
+    setEstimateResetVersion((prev) => prev + 1);
+  }, []);
 
   useEffect(() => {
     const sizeMap: Record<FontScaleLevel, string> = {
@@ -60,6 +71,8 @@ export default function App() {
           onCustomerNameChange={setCustomerName}
           customerPhone={customerPhone}
           onCustomerPhoneChange={setCustomerPhone}
+          onResetForm={resetEstimateForm}
+          resetVersion={estimateResetVersion}
         />
 
         <AboutWhyChooseUs language={language} />
@@ -95,6 +108,8 @@ export default function App() {
         onCustomerNameChange={setCustomerName}
         customerPhone={customerPhone}
         onCustomerPhoneChange={setCustomerPhone}
+        onResetForm={resetEstimateForm}
+        resetVersion={estimateResetVersion}
       />
 
       <GalleryModal

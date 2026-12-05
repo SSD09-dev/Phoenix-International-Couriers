@@ -1,5 +1,5 @@
-import React, { useMemo, useState } from 'react';
-import { Calculator } from 'lucide-react';
+import React, { useMemo, useRef, useState } from 'react';
+import { Calculator, RotateCcw } from 'lucide-react';
 import { TRANSLATIONS } from '../data/translations';
 import type { Language } from '../types/courier';
 import volumetricBoxImg from '../assets/images/volumetric_box_measuring_1796479454800.jpg';
@@ -13,6 +13,16 @@ export const WeightCalculatorSection: React.FC<WeightCalculatorSectionProps> = (
   const [dimL, setDimL] = useState<string>('');
   const [dimW, setDimW] = useState<string>('');
   const [dimH, setDimH] = useState<string>('');
+  const lengthInputRef = useRef<HTMLInputElement | null>(null);
+
+  const hasDimensions = Boolean(dimL || dimW || dimH);
+
+  const handleReset = () => {
+    setDimL('');
+    setDimW('');
+    setDimH('');
+    lengthInputRef.current?.focus();
+  };
 
   const volumetricWeight = useMemo(() => {
     const l = parseFloat(dimL) || 0;
@@ -48,13 +58,33 @@ export const WeightCalculatorSection: React.FC<WeightCalculatorSectionProps> = (
               </p>
             </div>
 
-            <div className="rounded-2xl border border-slate-200 bg-[#F8FAFC] p-5 space-y-4 shadow-[0_2px_12px_-6px_rgba(10,27,51,0.08)]">
+            <div className="rounded-2xl border border-slate-200 bg-[#F8FAFC] p-5 space-y-3.5 shadow-[0_2px_12px_-6px_rgba(10,27,51,0.08)]">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                  {t.dimensionsLabel}
+                </span>
+                <button
+                  type="button"
+                  onClick={handleReset}
+                  disabled={!hasDimensions}
+                  className={`inline-flex items-center gap-1 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0051A3] rounded px-1 py-0.5 ${
+                    hasDimensions
+                      ? 'text-[#0051A3] hover:text-[#003D7A] hover:underline cursor-pointer'
+                      : 'text-slate-400 cursor-default'
+                  }`}
+                >
+                  <RotateCcw className="w-3 h-3" aria-hidden="true" />
+                  <span>{t.resetLabel}</span>
+                </button>
+              </div>
+
               <div className="grid grid-cols-3 gap-3">
                 <div>
                   <label htmlFor="vol-l" className="block text-[11px] font-semibold text-slate-700 mb-1">
                     {t.lengthLabel}
                   </label>
                   <input
+                    ref={lengthInputRef}
                     id="vol-l"
                     type="number"
                     min="1"
